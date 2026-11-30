@@ -176,7 +176,7 @@ True
 >>> assert isclose(cm.CI("Overall ACC", binom_method="agresti-coull")[1][1], 0.6692525441184717, abs_tol=ABS_TOL, rel_tol=REL_TOL) # Verified Case -- (https://pycm.io/ref?n=37)
 >>> assert isclose(cm.CI("Overall ACC", binom_method="wilson")[1][0], 0.5048971938717156, abs_tol=ABS_TOL, rel_tol=REL_TOL) # Verified Case -- (https://pycm.io/ref?n=38)
 >>> assert isclose(cm.CI("Overall ACC", binom_method="wilson")[1][1], 0.6692157009292735, abs_tol=ABS_TOL, rel_tol=REL_TOL) # Verified Case -- (https://pycm.io/ref?n=38)
->>> SE = AUC_SE_calc(0.8, 5, 20) # Verified Case -- (ROCit 2.1.2 ciAUC, https://cran.r-project.org/package=ROCit)
+>>> SE = AUC_SE_calc(0.8, 5, 20) # Verified Case -- (ROCit 2.1.2 ciAUC, https://pycm.io/ref?n=39)
 >>> assert isclose(SE, 0.12719189352225943, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> assert isclose(CI_calc(0.8, SE, 1.9599639845400534)[0], 0.5507084695709182, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> cm = ConfusionMatrix(matrix={1: {1: 135, 0: 48}, 0: {0: 2014, 1: 1067}}) # Verified Case -- (Steyerberg et al., 2011, p. 792)

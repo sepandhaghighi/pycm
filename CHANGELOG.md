@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `ConfusionMatrix` class `save_obj` method modified
 - Normalized plot number labels respect the `digit` precision
 - `AUC_SE_calc` function bug fixed
+- Sample-wise multilabel confusion matrices use the selected sample's weight for every label
 ## [4.6] - 2026-03-09
 ### Added
 - `PCurve` class

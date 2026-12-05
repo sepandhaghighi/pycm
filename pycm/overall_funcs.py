@@ -49,10 +49,9 @@ def log_loss_calc(
         if pos_class is None:
             pos_class = max(classes)
         result = 0
-        for index, item in enumerate(actual_vector):
-            filtered_item = 0
-            if item == pos_class:
-                filtered_item = 1
+        filtered_vector, sample_weight, weight_sum = _binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
+        result = 0
+        for index, filtered_item in enumerate(filtered_vector):
             result += -1 * (sample_weight[index] / weight_sum) * ((filtered_item * math.log(
                 prob_vector[index])) + (1 - filtered_item) * math.log(1 - prob_vector[index]))
         if not normalize:

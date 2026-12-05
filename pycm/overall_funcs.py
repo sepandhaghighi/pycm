@@ -42,7 +42,7 @@ def log_loss_calc(
     :param pos_class: positive class name
     """
     try:
-        filtered_vector, sample_weight, weight_sum = _binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
+        filtered_vector, sample_weight, weight_sum = binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
         for index, filtered_item in enumerate(filtered_vector):
             result += -1 * (sample_weight[index] / weight_sum) * ((filtered_item * math.log(
@@ -70,7 +70,7 @@ def brier_score_calc(
     :param pos_class: positive class name
     """
     try:
-        filtered_vector, sample_weight, weight_sum = _binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
+        filtered_vector, sample_weight, weight_sum = binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
         for index, filtered_item in enumerate(filtered_vector):
             result += (sample_weight[index] / weight_sum) * \

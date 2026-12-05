@@ -70,17 +70,9 @@ def brier_score_calc(
     :param pos_class: positive class name
     """
     try:
-        vector_length = len(actual_vector)
-        if sample_weight is None:
-            sample_weight = [1] * vector_length
-        weight_sum = sum(sample_weight)
-        if pos_class is None:
-            pos_class = max(classes)
+        filtered_vector, sample_weight, weight_sum = _binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
-        for index, item in enumerate(actual_vector):
-            filtered_item = 0
-            if item == pos_class:
-                filtered_item = 1
+        for index, filtered_item in enumerate(filtered_vector):
             result += (sample_weight[index] / weight_sum) * \
                 (filtered_item - prob_vector[index])**2
         return result

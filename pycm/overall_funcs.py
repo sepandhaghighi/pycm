@@ -42,13 +42,6 @@ def log_loss_calc(
     :param pos_class: positive class name
     """
     try:
-        vector_length = len(actual_vector)
-        if sample_weight is None:
-            sample_weight = [1] * vector_length
-        weight_sum = sum(sample_weight)
-        if pos_class is None:
-            pos_class = max(classes)
-        result = 0
         filtered_vector, sample_weight, weight_sum = _binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
         for index, filtered_item in enumerate(filtered_vector):

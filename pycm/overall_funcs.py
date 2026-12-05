@@ -10,6 +10,20 @@ from .ci import kappa_SE_calc, CI_calc, SE_calc
 from .utils import complement
 
 
+def binary_score_inputs(
+        classes: List[Any],
+        actual_vector: List[int],
+        sample_weight: Optional[List[float]],
+        pos_class: Optional[Union[int, str]]) -> Tuple[List[int], List[float], float]:
+    """Prepare binary targets and sample weights for binary score calculations."""
+    if sample_weight is None:
+        sample_weight = [1] * len(actual_vector)
+    weight_sum = sum(sample_weight)
+    if pos_class is None:
+        pos_class = max(classes)
+    filtered_vector = [int(item == pos_class) for item in actual_vector]
+    return filtered_vector, sample_weight, weight_sum
+
 def log_loss_calc(
         classes: List[Any],
         prob_vector: List[float],

@@ -15,7 +15,14 @@ def binary_score_inputs(
         actual_vector: List[int],
         sample_weight: Optional[List[float]],
         pos_class: Optional[Union[int, str]]) -> Tuple[List[int], List[float], float]:
-    """Prepare binary targets and sample weights for binary score calculations."""
+    """
+    Prepare binary targets and sample weights for binary score calculations.
+    
+    :param classes: confusion matrix classes
+    :param actual_vector: actual vector
+    :param sample_weight: sample weights list
+    :param pos_class: positive class name
+    """
     if sample_weight is None:
         sample_weight = [1] * len(actual_vector)
     weight_sum = sum(sample_weight)

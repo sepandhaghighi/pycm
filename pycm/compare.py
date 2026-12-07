@@ -156,7 +156,7 @@ def _compare_overall_handler(compare: "Compare", cm_dict: Dict[str, "ConfusionMa
         max_item_score = len(OVERALL_BENCHMARK_SCORE_DICT[item]) - 1
         all_overall_score = [OVERALL_BENCHMARK_SCORE_DICT[item][
             cm.overall_stat[OVERALL_BENCHMARK_MAP[item]]] for cm in cm_dict.values()]
-        if all([isinstance(x, int) for x in all_overall_score]):
+        if all(isinstance(x, int) for x in all_overall_score):
             for cm_name in cm_dict:
                 score = OVERALL_BENCHMARK_SCORE_DICT[item][cm_dict[cm_name]
                                                            .overall_stat[OVERALL_BENCHMARK_MAP[item]]] / max_item_score

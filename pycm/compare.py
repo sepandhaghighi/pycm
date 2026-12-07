@@ -228,8 +228,7 @@ def _compare_weight_handler(compare: "Compare", weight: Dict[str, float], weight
     if not isinstance(weight, dict):
         raise pycmCompareError(error_dict[weight_type])
     if set(weight) == set(valid_dict[weight_type]):
-        if all([isfloat(x) for x in weight.values()]
-               ) and sum(weight.values()) != 0:
+        if all(isfloat(x) for x in weight.values()) and sum(weight.values()) != 0:
             setattr(compare, weight_type, weight)
         else:
             warn(warning_dict[weight_type], RuntimeWarning)

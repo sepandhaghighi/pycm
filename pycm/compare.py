@@ -134,7 +134,7 @@ def _compare_class_handler(compare: "Compare", cm_dict: Dict[str, "ConfusionMatr
             max_item_score = len(CLASS_BENCHMARK_SCORE_DICT[item]) - 1
             all_class_score = [CLASS_BENCHMARK_SCORE_DICT[item][
                 cm.class_stat[item][c]] for cm in cm_dict.values()]
-            if all([isinstance(x, int) for x in all_class_score]):
+            if all(isinstance(x, int) for x in all_class_score):
                 for cm_name in cm_dict:
                     score = (compare.class_weight[c] / class_weight_sum) * (
                         CLASS_BENCHMARK_SCORE_DICT[item][cm_dict[cm_name].class_stat[item][c]] / max_item_score)

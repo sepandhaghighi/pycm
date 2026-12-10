@@ -388,11 +388,7 @@ def binary_check(classes: List[Any]) -> bool:
 
     :param classes: confusion matrix classes
     """
-    num_classes = len(classes)
-    is_binary = False
-    if num_classes == 2:
-        is_binary = True
-    return is_binary
+    return len(classes) == 2
 
 
 def complement(input_number: float) -> Union[float, str]:

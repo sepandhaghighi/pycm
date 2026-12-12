@@ -134,7 +134,7 @@ def _compare_class_handler(compare: "Compare", cm_dict: Dict[str, "ConfusionMatr
             max_item_score = len(CLASS_BENCHMARK_SCORE_DICT[item]) - 1
             all_class_score = [CLASS_BENCHMARK_SCORE_DICT[item][
                 cm.class_stat[item][c]] for cm in cm_dict.values()]
-            if all([isinstance(x, int) for x in all_class_score]):
+            if all(isinstance(x, int) for x in all_class_score):
                 for cm_name in cm_dict:
                     score = (compare.class_weight[c] / class_weight_sum) * (
                         CLASS_BENCHMARK_SCORE_DICT[item][cm_dict[cm_name].class_stat[item][c]] / max_item_score)
@@ -156,7 +156,7 @@ def _compare_overall_handler(compare: "Compare", cm_dict: Dict[str, "ConfusionMa
         max_item_score = len(OVERALL_BENCHMARK_SCORE_DICT[item]) - 1
         all_overall_score = [OVERALL_BENCHMARK_SCORE_DICT[item][
             cm.overall_stat[OVERALL_BENCHMARK_MAP[item]]] for cm in cm_dict.values()]
-        if all([isinstance(x, int) for x in all_overall_score]):
+        if all(isinstance(x, int) for x in all_overall_score):
             for cm_name in cm_dict:
                 score = OVERALL_BENCHMARK_SCORE_DICT[item][cm_dict[cm_name]
                                                            .overall_stat[OVERALL_BENCHMARK_MAP[item]]] / max_item_score
@@ -228,8 +228,7 @@ def _compare_weight_handler(compare: "Compare", weight: Dict[str, float], weight
     if not isinstance(weight, dict):
         raise pycmCompareError(error_dict[weight_type])
     if set(weight) == set(valid_dict[weight_type]):
-        if all([isfloat(x) for x in weight.values()]
-               ) and sum(weight.values()) != 0:
+        if all(isfloat(x) for x in weight.values()) and sum(weight.values()) != 0:
             setattr(compare, weight_type, weight)
         else:
             warn(warning_dict[weight_type], RuntimeWarning)

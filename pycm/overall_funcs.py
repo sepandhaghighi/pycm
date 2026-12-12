@@ -10,6 +10,27 @@ from .ci import kappa_SE_calc, CI_calc, SE_calc
 from .utils import complement
 
 
+def binary_score_inputs(
+        classes: List[Any],
+        actual_vector: List[int],
+        sample_weight: Optional[List[float]],
+        pos_class: Optional[Union[int, str]]) -> Tuple[List[int], List[float], float]:
+    """
+    Prepare binary targets and sample weights for binary score calculations.
+    
+    :param classes: confusion matrix classes
+    :param actual_vector: actual vector
+    :param sample_weight: sample weights list
+    :param pos_class: positive class name
+    """
+    if sample_weight is None:
+        sample_weight = [1] * len(actual_vector)
+    weight_sum = sum(sample_weight)
+    if pos_class is None:
+        pos_class = max(classes)
+    filtered_vector = [int(item == pos_class) for item in actual_vector]
+    return filtered_vector, sample_weight, weight_sum
+
 def log_loss_calc(
         classes: List[Any],
         prob_vector: List[float],
@@ -28,17 +49,9 @@ def log_loss_calc(
     :param pos_class: positive class name
     """
     try:
-        vector_length = len(actual_vector)
-        if sample_weight is None:
-            sample_weight = [1] * vector_length
-        weight_sum = sum(sample_weight)
-        if pos_class is None:
-            pos_class = max(classes)
+        filtered_vector, sample_weight, weight_sum = binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
-        for index, item in enumerate(actual_vector):
-            filtered_item = 0
-            if item == pos_class:
-                filtered_item = 1
+        for index, filtered_item in enumerate(filtered_vector):
             result += -1 * (sample_weight[index] / weight_sum) * ((filtered_item * math.log(
                 prob_vector[index])) + (1 - filtered_item) * math.log(1 - prob_vector[index]))
         if not normalize:
@@ -64,17 +77,9 @@ def brier_score_calc(
     :param pos_class: positive class name
     """
     try:
-        vector_length = len(actual_vector)
-        if sample_weight is None:
-            sample_weight = [1] * vector_length
-        weight_sum = sum(sample_weight)
-        if pos_class is None:
-            pos_class = max(classes)
+        filtered_vector, sample_weight, weight_sum = binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
-        for index, item in enumerate(actual_vector):
-            filtered_item = 0
-            if item == pos_class:
-                filtered_item = 1
+        for index, filtered_item in enumerate(filtered_vector):
             result += (sample_weight[index] / weight_sum) * \
                 (filtered_item - prob_vector[index])**2
         return result

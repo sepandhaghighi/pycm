@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `log_loss_calc` function modified
 - `brier_score_calc` function modified
 - `binary_check` function modified
+### Fixed
+- `ConfusionMatrix.log_loss` now counts correct predictions at probabilities 0 and 1 as zero loss
 ## [4.6] - 2026-03-09
 ### Added
 - `PCurve` class

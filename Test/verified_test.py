@@ -250,6 +250,18 @@ True
 >>> cm4 = ConfusionMatrix(y_true, y_prob, sample_weight=[2, 2, 3, 3], threshold=lambda x: 1) # Verified Case -- (https://pycm.io/ref?n=17)
 >>> assert isclose(cm4.log_loss(), 0.2383221464851297, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> assert isclose(cm4.log_loss(normalize=False), 2.383221464851297, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> cm = ConfusionMatrix([0, 1], [0.0, 1.0], threshold=lambda x: int(x >= 0.5))
+>>> cm.log_loss()
+0.0
+>>> cm = ConfusionMatrix([0, 1], [0.0, 0.5], sample_weight=[1, 3], threshold=lambda x: int(x >= 0.5))
+>>> assert isclose(cm.log_loss(), 0.5198603854199589, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> assert isclose(cm.log_loss(normalize=False), 2.0794415416798357, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> cm = ConfusionMatrix([0, 1], [1.0, 0.0], threshold=lambda x: int(x >= 0.5))
+>>> cm.log_loss()
+'None'
+>>> cm = ConfusionMatrix([0, 1], [-0.1, 1.1], threshold=lambda x: int(x >= 0.5))
+>>> cm.log_loss()
+'None'
 >>> y1 = [1, 1, 0, 0, 0, 1]
 >>> y2 = [1, 0, 1, 1, 0, 1]
 >>> cm1 = ConfusionMatrix(y1, y2) # Verified Case -- (https://pycm.io/ref?n=25)

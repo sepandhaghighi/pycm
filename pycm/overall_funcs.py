@@ -173,10 +173,11 @@ def weighted_alpha_calc(
     epsi = 1 / (2 * population)
     try:
         w_max = max(map(lambda x: max(x.values()), weight.values()))
+        pi = {i: (P[i] + TOP[i]) / (POP[i] * 2) for i in classes}
         for i in classes:
             for j in classes:
                 v_i_j = 1 - weight[i][j] / w_max
-                p_e += (((P[i] + TOP[j]) / (POP[i] * 2)) ** 2) * v_i_j
+                p_e += pi[i] * pi[j] * v_i_j
                 p_a += table[i][j] * v_i_j / POP[i]
         p_a = (1 - epsi) * p_a + epsi
         weighted_alpha = reliability_calc(p_e, p_a)

@@ -360,6 +360,11 @@ Total: ... s
 >>> assert isclose(cm.Y["L2"], 0.2222222222222221, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> assert isclose(cm.CI("TPR")["L2"][0], 0.2721655269759087, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> assert isclose(cm.CI("TPR", binom_method=None)["L2"][0], 0.2721655269759087, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> cm_kappa = ConfusionMatrix([0]*30 + [1]*40, [0]*25 + [1]*5 + [0]*5 + [1]*35)
+>>> kappa_normal = cm_kappa.CI("Kappa")
+>>> assert kappa_normal[1] == cm_kappa.CI("Kappa", binom_method="wilson")[1]
+>>> assert kappa_normal[1] == cm_kappa.CI("Kappa", binom_method="agresti-coull")[1]
+>>> assert isclose(kappa_normal[1][1], cm_kappa.Kappa + 1.96 * kappa_normal[0], abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> import numpy as np
 >>> y_test = np.array([600, 200, 200, 200, 200, 200, 200, 200, 500, 500, 500, 200, 200, 200, 200, 200, 200, 200, 200, 200])
 >>> y_test_copy = np.array([600, 200, 200, 200, 200, 200, 200, 200, 500, 500, 500, 200, 200, 200, 200, 200, 200, 200, 200, 200])

@@ -194,7 +194,7 @@ def _CI_overall_handler(cm: "pycm.ConfusionMatrix", param: str, CV: float,
     :param cm: confusion matrix
     :param param: input parameter
     :param CV: critical value
-    :param binom_method: binomial confidence interval method
+    :param binom_method: binomial confidence interval method (ignored for Kappa, which is not a proportion)
     """
     result = []
     population = list(cm.POP.values())[0]
@@ -205,7 +205,9 @@ def _CI_overall_handler(cm: "pycm.ConfusionMatrix", param: str, CV: float,
             population)
     else:
         SE = SE_calc(cm.overall_stat[param], population)
-    if binom_method == "wilson":
+    if param == "Kappa":
+        CI = CI_calc(cm.overall_stat[param], SE, CV)
+    elif binom_method == "wilson":
         CI = CI_calc_wilson(cm.overall_stat[param], population, CV)
     elif binom_method == "agresti-coull":
         CI = CI_calc_agresti(cm.overall_stat[param], population, CV)

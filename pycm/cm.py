@@ -601,6 +601,8 @@ class ConfusionMatrix():
             method = "normal-approx"
             if isinstance(binom_method, str):
                 method = binom_method.lower()
+            if method not in CI_BINOM_METHODS:
+                raise pycmCIError(CI_BINOM_METHOD_ERROR)
             if one_sided:
                 if alpha in ALPHA_ONE_SIDE_TABLE:
                     CV = ALPHA_ONE_SIDE_TABLE[alpha]

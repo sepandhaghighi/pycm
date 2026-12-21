@@ -357,6 +357,10 @@ CI_ALPHA_ONE_SIDE_WARNING = ("Invalid alpha value; automatically set to 0.05. Su
 
 CI_FORMAT_ERROR = "Input must be provided as a string."
 
+CI_BINOM_METHODS = ["normal-approx", "wilson", "agresti-coull"]
+
+CI_BINOM_METHOD_ERROR = "Unsupported `binom_method`. Supported methods are: " + ", ".join(CI_BINOM_METHODS)
+
 CI_SUPPORT_ERROR = ("Confidence interval calculation for this parameter is not supported in this version of pycm.\n"
                     " Supported parameters are: ") + ", ".join(CI_CLASS_LIST) + ", " + ", ".join(CI_OVERALL_LIST)
 

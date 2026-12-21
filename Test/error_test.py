@@ -123,6 +123,14 @@ pycm.errors.pycmCIError: Confidence interval calculation for this parameter is n
 Traceback (most recent call last):
         ...
 pycm.errors.pycmCIError: Input must be provided as a string.
+>>> cm.CI("TPR", binom_method="wilsno")
+Traceback (most recent call last):
+        ...
+pycm.errors.pycmCIError: Unsupported `binom_method`. Supported methods are: normal-approx, wilson, agresti-coull
+>>> cm.CI("Overall ACC", binom_method="clopper-pearson")
+Traceback (most recent call last):
+        ...
+pycm.errors.pycmCIError: Unsupported `binom_method`. Supported methods are: normal-approx, wilson, agresti-coull
 >>> cm.average("AUCC")
 Traceback (most recent call last):
         ...

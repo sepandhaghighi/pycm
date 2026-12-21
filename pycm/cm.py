@@ -595,7 +595,7 @@ class ConfusionMatrix():
         :param param: input parameter
         :param alpha: type I error
         :param one_sided: one-sided mode flag
-        :param binom_method: binomial confidence intervals method
+        :param binom_method: binomial confidence intervals method (ignored for Kappa)
         """
         if isinstance(param, str):
             method = "normal-approx"

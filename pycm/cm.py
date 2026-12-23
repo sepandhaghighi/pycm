@@ -696,6 +696,8 @@ class ConfusionMatrix():
         for prime_label, new_label in self.label_map.items():
             temp_label_map[prime_label] = mapping[new_label]
         self.label_map = temp_label_map
+        self.sparse_matrix = None
+        self.sparse_normalized_matrix = None
         self.positions = None
         self.classes = [mapping[x] for x in self.classes]
         if sort:

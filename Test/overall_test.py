@@ -1722,7 +1722,10 @@ Total: ... s
 <BLANKLINE>
 >>> assert isclose(cm.F_beta(1)[1], 0.8888888888888888, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> assert isclose(cm.TI(0.1,0.1)[1], 0.9756097560975611, abs_tol=ABS_TOL, rel_tol=REL_TOL)
->>> assert isclose(cm.distance(DistanceType.Anderberg)[1], -0.1, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> assert isclose(cm.distance(DistanceType.Anderberg)[1], 0.0, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> cm_anderberg = ConfusionMatrix(matrix={1: {1: 6, 0: 1}, 0: {1: 3, 0: 2}})
+>>> assert isclose(cm_anderberg.distance(DistanceType.Anderberg)[0], 0.041666666666666664, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> assert isclose(cm_anderberg.distance(DistanceType.Anderberg)[1], 0.041666666666666664, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> cm.relabel(mapping = {1:"One",0:"Zero"})
 >>> cm.print_matrix()
 Predict    Zero       One

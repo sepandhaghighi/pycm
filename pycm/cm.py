@@ -826,7 +826,7 @@ class ConfusionMatrix():
         return brier_score_calc(
             self.classes,
             self.prob_vector,
-            self.actual_vector,
+            [self.label_map[label] for label in self.actual_vector],
             self.weights,
             pos_class)
 
@@ -844,7 +844,7 @@ class ConfusionMatrix():
         return log_loss_calc(
             self.classes,
             self.prob_vector,
-            self.actual_vector,
+            [self.label_map[label] for label in self.actual_vector],
             normalize,
             self.weights,
             pos_class)

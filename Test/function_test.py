@@ -317,6 +317,18 @@ True
 'None'
 >>> log_loss_calc([1, "0"], [0.8, 0.3, 0.2, 0.4], [1, 1, 0, 1], sample_weight=None, pos_class=None)
 'None'
+>>> cm_log_loss = ConfusionMatrix([0, 1], [0.0, 1.0], threshold=lambda x: int(x >= 0.5))
+>>> cm_log_loss.log_loss()
+0.0
+>>> cm_log_loss = ConfusionMatrix([0, 1], [0.0, 0.5], sample_weight=[1, 3], threshold=lambda x: int(x >= 0.5))
+>>> assert isclose(cm_log_loss.log_loss(), 0.5198603854199589, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> assert isclose(cm_log_loss.log_loss(normalize=False), 2.0794415416798357, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> cm_log_loss = ConfusionMatrix([0, 1], [1.0, 0.0], threshold=lambda x: int(x >= 0.5))
+>>> cm_log_loss.log_loss()
+'None'
+>>> cm_log_loss = ConfusionMatrix([0, 1], [-0.1, 1.1], threshold=lambda x: int(x >= 0.5))
+>>> cm_log_loss.log_loss()
+'None'
 >>> vector_check([1, 2, 3, 0.4])
 False
 >>> vector_check([1, 2, 3,-2])

@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `ConfusionMatrix` class `save_html` method modified
 - `ConfusionMatrix` class `save_csv` method modified
 - `ConfusionMatrix` class `save_obj` method modified
+- `ConfusionMatrix` class `log_loss` method modified
 - Normalized plot number labels respect the `digit` precision
 - `AUC_SE_calc` function bug fixed
 - `weighted_alpha_calc` function bug fixed

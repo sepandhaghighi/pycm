@@ -22,4 +22,5 @@
 - [@GreedyC](https://github.com/GreedyC)
 - [@chenyangsu](https://github.com/chenyangsu)
 - [@olivia3395](https://github.com/olivia3395)
+- [@anticipate218](https://github.com/anticipate218)
 - [@Egbertjing](https://github.com/Egbertjing)

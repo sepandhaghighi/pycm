@@ -52,8 +52,11 @@ def log_loss_calc(
         filtered_vector, sample_weight, weight_sum = binary_score_inputs(classes, actual_vector, sample_weight, pos_class)
         result = 0
         for index, filtered_item in enumerate(filtered_vector):
-            result += -1 * (sample_weight[index] / weight_sum) * ((filtered_item * math.log(
-                prob_vector[index])) + (1 - filtered_item) * math.log(1 - prob_vector[index]))
+            probability = prob_vector[index]
+            if probability < 0 or probability > 1:
+                return "None"
+            true_probability = probability if filtered_item else 1 - probability
+            result -= (sample_weight[index] / weight_sum) * math.log(true_probability)
         if not normalize:
             result = result * weight_sum
         return result

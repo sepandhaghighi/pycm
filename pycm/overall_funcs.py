@@ -448,10 +448,13 @@ def p_value_calc(
         n = POP
         x = sum(list(TP.values()))
         p = NIR
-        result = 0
-        for j in range(x):
-            result += ncr(n, j) * (p ** j) * ((1 - p) ** (n - j))
-        return 1 - result
+        if x == 0 or p == 1:
+            return 1.0
+        # upper tail in log space: large binomial coefficients overflow a float
+        result = math.fsum(math.exp(
+            math.lgamma(n + 1) - math.lgamma(j + 1) - math.lgamma(n - j + 1)
+            + j * math.log(p) + (n - j) * math.log(1 - p)) for j in range(x, n + 1))
+        return min(result, 1.0)
     except Exception:
         return "None"
 

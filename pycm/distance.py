@@ -108,7 +108,7 @@ def Anderberg_calc(TP: int, FP: int, FN: int, TN: int) -> Union[float, str]:
     """
     try:
         part1 = max(TP, FP) + max(FN, TN) + max(TP, FN) + max(FP, TN)
-        part2 = max(TP + FP, FP + TN) + max(TP + FP, FN + TN)
+        part2 = max(TP + FN, FP + TN) + max(TP + FP, FN + TN)
         n = TP + FP + FN + TN
         return (part1 - part2) / (2 * n)
     except Exception:

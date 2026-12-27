@@ -98,7 +98,7 @@ class Compare():
         """
         try:
             message = None
-            with open(name + ".comp", "w") as file:
+            with open(name + ".comp", "w", encoding="utf-8") as file:
                 report = compare_report_print(
                     self.sorted, self.scores, self.best_name)
                 file.write(report)

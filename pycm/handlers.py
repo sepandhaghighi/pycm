@@ -107,6 +107,32 @@ def _obj_assign_handler(
             zip(OVERALL_PARAMS.keys(), len(OVERALL_PARAMS) * ["None"]))
 
 
+def _obj_vector_params(obj_data: Dict[str, Any], weights: Optional[List[float]]) -> Tuple[List[Any],
+                                                                                        Dict[Any, Dict[Any, int]],
+                                                                                        Dict[Any, int],
+                                                                                        Dict[Any, int],
+                                                                                        Dict[Any, int],
+                                                                                        Dict[Any, int]]:
+    """
+    Calculate the matrix parameters of an object file that holds the vectors.
+
+    The classes of the saved matrix are used if they reproduce that matrix from the vectors.
+    This is not the case for, e.g., relabeled matrices, whose vectors keep the old labels.
+
+    :param obj_data: loaded object file data
+    :param weights: sample weights list
+    """
+    vectors = (obj_data["Actual-Vector"], obj_data["Predict-Vector"])
+    saved_matrix = obj_data.get("Matrix", None)
+    # Old files store the matrix as a dictionary, in which the class types are lost.
+    if isinstance(saved_matrix, list):
+        saved_table = {key: dict(row) for key, row in saved_matrix}
+        matrix_param = matrix_params_calc(*vectors, weights, list(saved_table))
+        if matrix_param[1] == saved_table:
+            return matrix_param
+    return matrix_params_calc(*vectors, weights)
+
+
 def _obj_file_handler(cm: "pycm.ConfusionMatrix", file: IO) -> Tuple[List[Any],
                                                                         Dict[Any, Dict[Any, int]],
                                                                         Dict[Any, int],
@@ -123,10 +149,7 @@ def _obj_file_handler(cm: "pycm.ConfusionMatrix", file: IO) -> Tuple[List[Any],
     if obj_data["Actual-Vector"] is not None and obj_data[
             "Predict-Vector"] is not None:
         loaded_weights = obj_data.get("Sample-Weight", None)
-        matrix_param = matrix_params_calc(obj_data[
-            "Actual-Vector"],
-            obj_data[
-            "Predict-Vector"], loaded_weights)
+        matrix_param = _obj_vector_params(obj_data, loaded_weights)
         cm.actual_vector = obj_data["Actual-Vector"]
         cm.predict_vector = obj_data["Predict-Vector"]
         cm.prob_vector = obj_data.get("Prob-Vector", None)
@@ -140,7 +163,7 @@ def _obj_file_handler(cm: "pycm.ConfusionMatrix", file: IO) -> Tuple[List[Any],
         loaded_matrix = dict(obj_data["Matrix"])
         for i in loaded_matrix:
             loaded_matrix[i] = dict(loaded_matrix[i])
-        matrix_param = matrix_params_from_table(loaded_matrix)
+        matrix_param = matrix_params_from_table(loaded_matrix, list(loaded_matrix))
     cm.digit = obj_data["Digit"]
     cm.imbalance = obj_data.get("Imbalanced", None)
 

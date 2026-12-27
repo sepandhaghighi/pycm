@@ -867,24 +867,17 @@ class ConfusionMatrix():
             if isinstance(classes[0], str) and not isinstance(actual_vector[0], str):
                 actual_vector = list(map(str, actual_vector))
                 predict_vector = list(map(str, predict_vector))
-            for index, observation in enumerate(predict_vector):
+            for index, predicted in enumerate(predict_vector):
+                actual = actual_vector[index]
                 # Matrix construction excludes rows outside the selected classes.
-                if observation not in self.label_map or actual_vector[index] not in self.label_map:
+                if actual not in self.label_map or predicted not in self.label_map:
                     continue
-                for _class in classes:
-                    label = self.label_map[_class]
-                    if observation == actual_vector[index]:
-                        if _class == observation:
-                            positions[label]['TP'].append(index)
-                        else:
-                            positions[label]['TN'].append(index)
+                for _class, label in self.label_map.items():
+                    if predicted == _class:
+                        outcome = 'TP' if actual == _class else 'FP'
                     else:
-                        if _class == observation:
-                            positions[label]['FP'].append(index)
-                        elif _class == actual_vector[index]:
-                            positions[label]['FN'].append(index)
-                        else:
-                            positions[label]['TN'].append(index)
+                        outcome = 'FN' if actual == _class else 'TN'
+                    positions[label][outcome].append(index)
             self.positions = positions
         return self.positions
 

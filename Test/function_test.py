@@ -475,6 +475,17 @@ True
 [1]
 >>> POS['L2']['FN']
 [3]
+>>> selected = ConfusionMatrix([0, 2, 0, 1, 1, 2], [0, 1, 1, 0, 1, 2], classes=["1", "0"])
+>>> selected.position()["1"] == {"TP": [4], "FP": [2], "TN": [0], "FN": [3]}
+True
+>>> selected.position()["0"] == {"TP": [0], "FP": [3], "TN": [4], "FN": [2]}
+True
+>>> selected.relabel({"1": "yes", "0": "no"})
+>>> selected.position()["yes"]["TP"]
+[4]
+>>> filtered = ConfusionMatrix([0, 1, 2, 1, 0], [2, 1, 0, 2, 1], classes=[0, 1])
+>>> filtered.position()[1] == {"TP": [1], "FP": [4], "TN": [], "FN": []}
+True
 >>> y_actu = np.array([0, 0, 1, 1, 0])
 >>> y_pred = [0, 1, "1", 0, 0]
 >>> cm2 = ConfusionMatrix(actual_vector=y_actu, predict_vector=y_pred)

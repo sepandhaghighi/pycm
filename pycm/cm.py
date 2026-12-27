@@ -850,7 +850,7 @@ class ConfusionMatrix():
             pos_class)
 
     def position(self) -> Dict[Any, Dict[str, List[int]]]:
-        """Return indices of TP, FP, TN and FN in the predict_vector."""
+        """Return original indices of TP, FP, TN and FN for rows included in the matrix."""
         if self.predict_vector is None or self.actual_vector is None:
             raise pycmVectorError(VECTOR_ONLY_ERROR)
         if self.positions is None:
@@ -863,7 +863,14 @@ class ConfusionMatrix():
                     'FN': []} for _class in classes}
             [actual_vector, predict_vector] = vector_filter(
                 self.actual_vector, self.predict_vector)
+            # Match the class type selected by classes_filter, before any relabeling.
+            if isinstance(classes[0], str) and not isinstance(actual_vector[0], str):
+                actual_vector = list(map(str, actual_vector))
+                predict_vector = list(map(str, predict_vector))
             for index, observation in enumerate(predict_vector):
+                # Matrix construction excludes rows outside the selected classes.
+                if observation not in self.label_map or actual_vector[index] not in self.label_map:
+                    continue
                 for _class in classes:
                     label = self.label_map[_class]
                     if observation == actual_vector[index]:

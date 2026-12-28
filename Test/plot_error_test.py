@@ -15,6 +15,10 @@ Actual
 2       1       1       4
 <BLANKLINE>
 <BLANKLINE>
+>>> ax = cm.plot_CI("TPR")
+Traceback (most recent call last):
+    ...
+pycm.errors.pycmPlotError: Failed to import matplotlib module. Please install it using: `pip install matplotlib`.
 >>> ax = cm.plot()
 Traceback (most recent call last):
     ...

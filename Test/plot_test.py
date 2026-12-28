@@ -306,4 +306,35 @@ array([[0.33333, 0.66667],
 >>> [text.get_text() for text in ax.texts]
 ['0.33333', '0.66667', '0.0', '1.0']
 >>> plt.close(ax.figure)
+>>> cm = ConfusionMatrix(matrix={0:{0:13,1:2,2:5},1:{0:1,1:10,2:6},2:{0:2,1:0,2:9}})
+>>> ax = cm.plot_CI(alpha=0.05, param="TPR", number_label=True)
+>>> [tick.get_text() for tick in ax.get_yticklabels()]
+['0', '1', '2']
+>>> len(ax.texts)
+3
+>>> for row, label in enumerate(cm.classes):
+...     np.testing.assert_allclose(ax.lines[row].get_xdata(), cm.CI('TPR')[label][1])
+...     np.testing.assert_array_equal(ax.lines[row].get_ydata(), [row, row])
+>>> np.testing.assert_allclose(ax.lines[-1].get_xdata(), [13/20, 10/17, 9/11])
+>>> assert ax.get_xlim()[1] > cm.CI('TPR')[2][1][1] > 1
+>>> plt.close(ax.figure)
+>>> cm.relabel({0: "Z", 1: "A", 2: "B"})
+>>> ax = cm.plot_CI("tpr", alpha=0.01, one_sided=True, binom_method="wilson")
+>>> [tick.get_text() for tick in ax.get_yticklabels()]
+['Z', 'A', 'B']
+>>> np.testing.assert_allclose(ax.lines[0].get_xdata(), cm.CI("TPR", 0.01, True, "wilson")["Z"][1])
+>>> plt.close(ax.figure)
+>>> ax = cm.plot_CI("Overall ACC", binom_method="agresti-coull")
+>>> np.testing.assert_allclose(ax.lines[0].get_xdata(), cm.CI("Overall ACC", binom_method="agresti-coull")[1])
+>>> np.testing.assert_allclose(ax.lines[-1].get_xdata(), [cm.Overall_ACC])
+>>> plt.close(ax.figure)
+>>> cm = ConfusionMatrix(matrix={0:{0:0,1:0},1:{0:2,1:1}})
+>>> ax = cm.plot_CI("TPR")
+>>> np.testing.assert_allclose(ax.lines[-1].get_xdata(), [np.nan, 1/3])
+>>> np.testing.assert_array_equal(ax.lines[0].get_ydata(), [1, 1])
+>>> plt.close(ax.figure)
+>>> cm = ConfusionMatrix(matrix={0:{0:1,1:0},1:{0:0,1:1}})
+>>> ax = cm.plot_CI("TPR", binom_method="wilson")
+>>> np.testing.assert_allclose(ax.lines[0].get_xdata(), cm.CI("TPR", binom_method="wilson")[0][1])
+>>> plt.close(ax.figure)
 """

@@ -918,6 +918,69 @@ class ConfusionMatrix():
             matrix=matrix_combine(
                 self.matrix, other.matrix), metrics_off=metrics_off)
 
+    def plot_CI(
+            self,
+            param: str,
+            alpha: float = 0.05,
+            one_sided: bool = False,
+            binom_method: str = "normal-approx",
+            number_label: bool = False) -> "matplotlib.pyplot.Axes":
+        """
+        Plot confidence intervals (CI) and return the plot axes.
+
+        :param param: class or overall statistic supported by CI
+        :param alpha: type I error
+        :param one_sided: one-sided mode flag
+        :param binom_method: binomial confidence intervals method
+        :param number_label: show estimates and interval bounds
+        """
+        intervals = self.CI(param, alpha, one_sided, binom_method)
+        try:
+            from matplotlib import pyplot as plt
+        except (ModuleNotFoundError, ImportError):
+            raise pycmPlotError(MATPLOTLIB_PLOT_LIBRARY_ERROR)
+
+        if isinstance(intervals, dict):
+            param = param.upper()
+            labels = self.classes
+            estimates = self.class_stat[param]
+        else:
+            labels = [param]
+            estimates = self.overall_stat
+            intervals = {param: intervals}
+
+        _, ax = plt.subplots()
+        points = []
+        for row, label in enumerate(labels):
+            value = estimates[label]
+            lower, upper = intervals[label][1]
+            # A missing interval should break the line between estimates.
+            if "None" in (value, lower, upper):
+                points.append(numpy.nan)
+                continue
+            points.append(value)
+            ax.plot([lower, upper], [row, row], '|-', color='C0')
+            if number_label:
+                text = "{} [{}, {}]".format(
+                    round(value, self.digit),
+                    round(lower, self.digit),
+                    round(upper, self.digit))
+                ax.annotate(text, (value, row), xytext=(0, 6),
+                            textcoords="offset points", ha="center")
+
+        rows = range(len(labels))
+        ax.plot(points, rows, 'o:', color='C0')
+        ax.set_yticks(rows)
+        ax.set_yticklabels([str(label) for label in labels])
+        ax.set_xlabel(param)
+        if param in CI_CLASS_LIST:
+            ax.set_ylabel("Class")
+        levels = ALPHA_ONE_SIDE_TABLE if one_sided else ALPHA_TWO_SIDE_TABLE
+        ax.set_title("Confidence intervals (alpha={})".format(
+            alpha if alpha in levels else 0.05))
+        ax.margins(y=0.15)
+        return ax
+
     def plot(
             self,
             normalized: bool = False,

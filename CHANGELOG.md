@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
-- `ConfusionMatrix.plot_CI` for class and overall confidence intervals
+- `ConfusionMatrix.plot_CI` method
 - `pycmError` class
 ### Changed
 - Typing modified

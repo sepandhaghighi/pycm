@@ -306,4 +306,31 @@ array([[0.33333, 0.66667],
 >>> [text.get_text() for text in ax.texts]
 ['0.33333', '0.66667', '0.0', '1.0']
 >>> plt.close(ax.figure)
+>>> for plot_lib in ('matplotlib', 'seaborn'):
+...     cm = ConfusionMatrix(matrix={0: {0: 1, 1: 1}, 1: {0: 1, 1: 1}})
+...     ax = cm.plot(number_label=True, plot_lib=plot_lib)
+...     print([text.get_text() for text in ax.texts])
+...     plt.close(ax.figure)
+['1', '1', '1', '1']
+['1', '1', '1', '1']
+>>> for plot_lib in ('matplotlib', 'seaborn'):
+...     ax = cm.plot(normalized=True, one_vs_all=True, class_name=0, number_label=True, plot_lib=plot_lib)
+...     print([text.get_text() for text in ax.texts])
+...     plt.close(ax.figure)
+['0.5', '0.5', '0.5', '0.5']
+['0.5', '0.5', '0.5', '0.5']
+>>> for plot_lib in ('matplotlib', 'seaborn'):
+...     cm = ConfusionMatrix(matrix={0: {0: 1, 1: 1}, 1: {0: 2, 1: 2}})
+...     ax = cm.plot(normalized=True, number_label=True, plot_lib=plot_lib)
+...     print([text.get_text() for text in ax.texts])
+...     plt.close(ax.figure)
+['0.5', '0.5', '0.5', '0.5']
+['0.5', '0.5', '0.5', '0.5']
+>>> for plot_lib in ('matplotlib', 'seaborn'):
+...     cm = ConfusionMatrix(matrix={0: {0: 0, 1: 0}, 1: {0: 0, 1: 0}})
+...     ax = cm.plot(number_label=True, plot_lib=plot_lib)
+...     print([text.get_text() for text in ax.texts])
+...     plt.close(ax.figure)
+['0', '0', '0', '0']
+['0', '0', '0', '0']
 """

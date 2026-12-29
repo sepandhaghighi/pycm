@@ -334,7 +334,7 @@ When `normalized=True` and `number_label=True`, number labels use the confusion 
 
 Use `plot_CI` to plot confidence intervals for a class or overall statistic. The method returns a Matplotlib Axes object.
 
-```python
+```pycon
 >>> ax = cm.plot_CI(param="TPR", alpha=0.05, number_label=True)
 ```
 

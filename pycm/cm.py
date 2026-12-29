@@ -955,7 +955,7 @@ class ConfusionMatrix():
         for row, label in enumerate(labels):
             value = estimates[label]
             lower, upper = intervals[label][1]
-            if "None" in (value, lower, upper):
+            if "None" in (value, lower, upper) or None in (value, lower, upper):
                 points.append(numpy.nan)
                 continue
             points.append(value)

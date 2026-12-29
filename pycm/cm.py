@@ -934,12 +934,13 @@ class ConfusionMatrix():
         :param binom_method: binomial confidence intervals method
         :param number_label: show estimates and interval bounds
         """
-        intervals = self.CI(param, alpha, one_sided, binom_method)
         try:
             from matplotlib import pyplot as plt
         except (ModuleNotFoundError, ImportError):
             raise pycmPlotError(MATPLOTLIB_PLOT_LIBRARY_ERROR)
-
+        
+        intervals = self.CI(param, alpha, one_sided, binom_method)
+        
         if isinstance(intervals, dict):
             param = param.upper()
             labels = self.classes
@@ -954,7 +955,6 @@ class ConfusionMatrix():
         for row, label in enumerate(labels):
             value = estimates[label]
             lower, upper = intervals[label][1]
-            # A missing interval should break the line between estimates.
             if "None" in (value, lower, upper):
                 points.append(numpy.nan)
                 continue

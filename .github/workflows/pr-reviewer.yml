@@ -1,0 +1,27 @@
+name: PR Reviewer
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+jobs:
+  review:
+    if: github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      
+      - name: PR Reviewer
+        uses: openscilab/pr-reviewer@v0.1
+        with:
+          bot_github_token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          ai_api_key: ${{ secrets.AI_API_KEY }}

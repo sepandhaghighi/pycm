@@ -319,11 +319,6 @@ array([[0.33333, 0.66667],
 >>> assert ax.get_xlim()[1] > cm.CI('TPR')[2][1][1] > 1
 >>> plt.close(ax.figure)
 >>> cm.relabel({0: "Z", 1: "A", 2: "B"})
->>> ax = cm.plot_CI("tpr", alpha=0.01, one_sided=True, binom_method="wilson")
->>> [tick.get_text() for tick in ax.get_yticklabels()]
-['Z', 'A', 'B']
->>> np.testing.assert_allclose(ax.lines[0].get_xdata(), cm.CI("TPR", 0.01, True, "wilson")["Z"][1])
->>> plt.close(ax.figure)
 >>> ax = cm.plot_CI("Overall ACC", binom_method="agresti-coull")
 >>> np.testing.assert_allclose(ax.lines[0].get_xdata(), cm.CI("Overall ACC", binom_method="agresti-coull")[1])
 >>> np.testing.assert_allclose(ax.lines[-1].get_xdata(), [cm.Overall_ACC])

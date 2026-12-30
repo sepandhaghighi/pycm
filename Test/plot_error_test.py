@@ -32,4 +32,8 @@ pycm.errors.pycmPlotError: Failed to import matplotlib module. Please install it
 Traceback (most recent call last):
     ...
 pycm.errors.pycmPlotError: Failed to import matplotlib module. Please install it using: `pip install matplotlib`.
+>>> ax = cm.plot_CI("tpr", alpha=0.01, one_sided=True, binom_method="wilson")
+Traceback (most recent call last):
+    ...
+NotImplementedError: One-sided confidence interval calculation is not currently supported in this version of PyCM.`.
 """

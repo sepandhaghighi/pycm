@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - `pycmError` class
 ### Changed
+- `ConfusionMatrix.position()` now returns original indices only for observations included in the selected classes and matches numeric vectors to string class labels
 - Typing modified
 - `__trapezoidal_numeric_integral__` function updated
 - `_set_to_multihot` function updated

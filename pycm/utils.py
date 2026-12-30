@@ -462,7 +462,10 @@ def add_number_label(
     diff_matrix_max = float(diff_matrix.max())
     for i in range(len(classes)):
         for j in range(len(classes)):
-            color_index = float(round(diff_matrix[i][j] / diff_matrix_max))
+            # Uniform matrices have no range; use a fixed colormap endpoint.
+            color_index = 1.0
+            if diff_matrix_max:
+                color_index = float(round(diff_matrix[i][j] / diff_matrix_max))
             color = cmap(color_index)
             x = j
             y = i

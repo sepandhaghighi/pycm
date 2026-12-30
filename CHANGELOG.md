@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Normalized plot number labels respect the `digit` precision
 - `AUC_SE_calc` function bug fixed
 - `weighted_alpha_calc` function bug fixed
+- `p_value_calc` function bug fixed
 - `log_loss_calc` function modified
 - `brier_score_calc` function modified
 - `binary_check` function modified

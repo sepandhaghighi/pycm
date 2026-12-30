@@ -661,8 +661,9 @@ def kl_divergence_calc(P: Dict[Any, int], TOP: Dict[Any, int], POP: Dict[Any, in
         for i in TOP:
             reference_likelihood = P[i] / POP[i]
             response_likelihood = TOP[i] / POP[i]
-            result += reference_likelihood * \
-                math.log((reference_likelihood / response_likelihood), 2)
+            if reference_likelihood != 0:
+                result += reference_likelihood * \
+                    math.log((reference_likelihood / response_likelihood), 2)
         return result
     except Exception:
         return "None"

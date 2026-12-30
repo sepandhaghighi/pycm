@@ -701,6 +701,10 @@ True
 >>> assert isclose(conditional_entropy, 1.089255908674706, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> kl_divergence=kl_divergence_calc(cm2.P, cm2.TOP, cm2.POP)
 >>> assert isclose(kl_divergence, 0.007128882443093773, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> kl_divergence = kl_divergence_calc({0: 1, 1: 1, 2: 0}, {0: 1, 1: 0.5, 2: 0.5}, {0: 2, 1: 2, 2: 2})  # class 2 is only in the predict vector
+>>> assert isclose(kl_divergence, 0.5, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+>>> kl_divergence_calc({0: 1, 1: 1}, {0: 2, 1: 0}, {0: 2, 1: 2})  # infinite
+'None'
 >>> lambda_B=lambda_B_calc(cm2.classes, cm2.table, cm2.TOP, population)
 >>> assert isclose(lambda_B, 0.35714285714285715, abs_tol=ABS_TOL, rel_tol=REL_TOL)
 >>> lambda_A=lambda_A_calc(cm2.classes, cm2.table, cm2.P, population)

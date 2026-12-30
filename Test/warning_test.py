@@ -437,7 +437,7 @@ FPR Micro                                                         0.11111
 Gwet AC1                                                          0.57751
 Hamming Loss                                                      0.33333
 Joint Entropy                                                     2.61975
-KL Divergence                                                     None
+KL Divergence                                                     0.00713
 Kappa                                                             0.47403
 Kappa 95% CI                                                      (0.19345,0.7546)
 Kappa No Prevalence                                               0.33333

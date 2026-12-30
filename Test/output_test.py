@@ -567,6 +567,10 @@ True
 >>> save_report = cp.save_report("test", address=False)
 >>> save_report == {'Status': True, 'Message': None}
 True
+>>> cp_unicode = Compare({"mod\u00e8le_\u03b1": cm_comp1, "model_2": cm_comp2})
+>>> cp_unicode.save_report("test_unicode", address=False) == {'Status': True, 'Message': None}
+True
+>>> os.remove("test_unicode.comp")
 >>> save_report = cp.save_report("/asdasd, qweqwe.eo/", address=False)
 >>> save_report == {'Status': False, 'Message': "[Errno 2] No such file or directory: '/asdasd, qweqwe.eo/.comp'"}
 True
@@ -812,4 +816,20 @@ sInd(Similarity index)                                            None          
 >>> os.remove("test_metrics_off.csv")
 >>> os.remove("test_metrics_off_matrix.csv")
 >>> os.remove("test_metrics_off.obj")
+>>> cm = ConfusionMatrix([1, 2, 3, 1], [1, 2, 2, 3], classes=[2, 1])
+>>> for save_vector in (True, False):
+...     status = cm.save_obj("test_classes", address=False, save_vector=save_vector)
+...     with open("test_classes.obj", "r") as obj_file:
+...         loaded = ConfusionMatrix(file=obj_file)
+...     print(loaded.classes, loaded == cm, loaded.POP == cm.POP)
+[2, 1] True True
+[2, 1] True True
+>>> cm = ConfusionMatrix([1, 2, 3, 1], [1, 2, 2, 3])
+>>> cm.relabel({1: "a", 2: "b", 3: "c"})
+>>> status = cm.save_obj("test_classes", address=False)
+>>> with open("test_classes.obj", "r") as obj_file:
+...     loaded = ConfusionMatrix(file=obj_file)
+>>> loaded.classes, loaded.POP[1]
+([1, 2, 3], 4)
+>>> os.remove("test_classes.obj")
 """

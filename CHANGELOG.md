@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `weighted_alpha_calc` function bug fixed
 - `log_loss_calc` function modified
 - `brier_score_calc` function modified
+- `ConfusionMatrix` class object file loading bug fixed
 - `binary_check` function modified
 ## [4.6] - 2026-03-09
 ### Added

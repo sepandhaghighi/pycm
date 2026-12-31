@@ -332,6 +332,13 @@ When `normalized=True` and `number_label=True`, number labels use the confusion 
 
 <img src="https://github.com/sepandhaghighi/pycm/raw/master/Otherfiles/plot3.png">
 
+Use `plot_CI` to plot confidence intervals for a class or overall statistic. The method returns a Matplotlib Axes object.
+
+```pycon
+>>> ax = cm.plot_CI(param="TPR", alpha=0.05, number_label=True)
+```
+
+
 ### ROC curve
 
 `ROCCurve`, added in `version 3.7`, is devised to compute the Receiver Operating Characteristic (ROC) or simply ROC curve. In ROC curves, the Y axis represents the True Positive Rate, and the X axis represents the False Positive Rate. Thus, the ideal point is located at the top left of the curve, and a larger area under the curve represents better performance. ROC curve is a graphical representation of binary classifiers' performance. In PyCM, `ROCCurve` binarizes the output based on the "One vs. Rest" strategy to provide an extension of ROC for multi-class classifiers. Getting the actual labels vector, the target probability estimates of the positive classes, and the list of ordered labels of classes, this method is able to compute and plot TPR-FPR pairs for different discrimination thresholds and compute the area under the ROC curve.

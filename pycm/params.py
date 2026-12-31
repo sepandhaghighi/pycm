@@ -95,7 +95,7 @@ CLASSES_ERROR = "The specified classes are not a subset of the matrix's classes.
 COMPARE_FORMAT_ERROR = "Input must be provided as a dictionary."
 CLASSES_LENGTH_ERROR = "The length of the classes does not match the length of the array."
 AREA_METHOD_ERROR = "The integral method must be either 'trapezoidal' or 'midpoint'."
-CI_ONE_SIDE_SUPPORT_ERROR = "One-sided confidence interval calculation is not currently supported in this version of PyCM."
+CI_ONE_SIDE_PLOT_ERROR = "One-sided confidence interval plotting is not currently supported in this version of PyCM."
 
 VECTOR_INDEX_ERROR = "Index is out of range for the given vector."
 INVALID_CLASS_NAME_ERROR = "The specified class name is not among the confusion matrix's classes."

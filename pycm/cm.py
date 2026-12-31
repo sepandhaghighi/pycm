@@ -935,7 +935,7 @@ class ConfusionMatrix():
         :param number_label: show estimates and interval bounds
         """
         if one_sided:
-            raise NotImplementedError(CI_ONE_SIDE_SUPPORT_ERROR)
+            raise NotImplementedError(CI_ONE_SIDE_PLOT_ERROR)
         try:
             from matplotlib import pyplot as plt
         except (ModuleNotFoundError, ImportError):

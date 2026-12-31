@@ -86,8 +86,7 @@ class MultiLabelCM():
         if index not in self.samplewise_cms:
             cm = ConfusionMatrix(
                 self.actual_vector_multihot[index],
-                self.predict_vector_multihot[index],
-                sample_weight=self.weights)
+                self.predict_vector_multihot[index])
             self.samplewise_cms[index] = cm
             return cm
         return self.samplewise_cms[index]

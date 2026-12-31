@@ -32,4 +32,10 @@ True
 >>> mlcm2 = MultiLabelCM([{'dog'}, {'cat', 'dog'}], [{'cat'}, {'cat'}], sample_weight=[2, 5])
 >>> mlcm2.get_cm_by_class("dog")
 pycm.ConfusionMatrix(classes: [0, 1])
+>>> mlcm2.get_cm_by_class("dog").table
+{0: {0: 0, 1: 0}, 1: {0: 7, 1: 0}}
+>>> mlcm2.get_cm_by_sample(0).table
+{0: {0: 0, 1: 1}, 1: {0: 1, 1: 0}}
+>>> mlcm2.get_cm_by_sample(0).weights is None
+True
 """

@@ -144,6 +144,23 @@ False
 'TPR'
 >>> crv.plot_y_axis
 'PPV'
+>>> labels = [1, 1, 0, 0]
+>>> perfect = [[0, 1], [0, 1], [1, 0], [1, 0]]
+>>> pr = PRCurve(labels, perfect, [0, 1])
+>>> pr.area()
+{0: 1.0, 1: 1.0}
+>>> pr.area(method="midpoint")
+{0: 1.0, 1: 1.0}
+>>> pr.thresholds
+[0, 1]
+>>> pr.data[1]["TPR"]
+[1.0, 1.0]
+>>> PRCurve(labels, [[0.5, 0.5]] * 4, [0, 1]).area()[1]
+0.75
+>>> PRCurve(labels, perfect[::-1], [0, 1]).area()[1]
+0.25
+>>> PRCurve(labels, perfect, [0, 1], thresholds=[0.25, 0.75]).area()[1]
+0.0
 >>> crv = PRCurve(actual_vector=np.array([1, 1, 2, 2]), probs=np.array([[0.1, 0.9], [0.4, 0.6], [0.35, 0.65], [0.8, 0.2]]), classes=[2, 1])
 >>> crv.plot_x_axis = "PPV"
 >>> crv.plot_y_axis = "TPR"
@@ -157,6 +174,12 @@ True
 [1.0, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5]
 >>> crv.data[2]["PPV"]
 [0.5, 0.5, 0.6666666666666666, 0.6666666666666666, 1.0, 1.0, 1.0]
+>>> crv.plot_x_axis, crv.plot_y_axis = "TPR", "PPV"
+>>> first_area = crv.area()[2]
+>>> first_area == crv.area()[2]
+True
+>>> len(crv.data[2]["TPR"])
+7
 >>> crv = PCurve(actual_vector=np.array([0, 1, 1, 2, 2]), probs=np.array([[0.01, 0.09, 0.9], [0.01, 0.09, 0.9], [0.1, 0.3, 0.6], [0.2, 0.35, 0.45], [0.1, 0.7, 0.2]]), classes=[0, 2, 1])
 >>> crv
 pycm.PCurve(classes: [0, 2, 1])

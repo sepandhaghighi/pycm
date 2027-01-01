@@ -297,9 +297,9 @@ True
 [1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5]
 >>> crv.data[2]["PPV"]
 [0.5, 0.6666666666666666, 0.6666666666666666, 0.5, 1.0, 1.0, 1.0]
->>> abs(crv.area()[2] - 0.2916) < 0.001      # Verified Case -- (ToDo: add ref link)
+>>> abs(crv.area()[2] - 19 / 24) < 1e-12
 True
->>> abs(crv.area(method="midpoint")[2] - 0.2916) < 0.001
+>>> abs(crv.area(method="midpoint")[2] - 19 / 24) < 1e-12
 True
 >>> cm1 = ConfusionMatrix(matrix = {1: {1: 2, 0: 2}, 0: {0: 778, 1: 2}})  # Verified Case -- (https://pycm.io/ref?n=23)
 >>> cm2 = ConfusionMatrix(matrix = {1: {1: 2, 0: 3}, 0: {0: 775, 1: 4}})  # Verified Case -- (https://pycm.io/ref?n=23)

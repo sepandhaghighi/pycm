@@ -63,6 +63,7 @@ class Curve:
         self.thresholds = []
         self.binary = False
         self.augment_endpoint = False
+        self._add_pr_endpoint = False
         self.plot_x_axis = x_axis
         self.plot_y_axis = y_axis
         _curve_validation(self, actual_vector, probs, x_axis, y_axis)
@@ -109,6 +110,12 @@ class Curve:
                     sort_indices].tolist()
                 self.data[c][self.plot_y_axis] = y = numpy.array(y)[
                     sort_indices].tolist()
+            if self._add_pr_endpoint and (self.plot_x_axis, self.plot_y_axis) == ("TPR", "PPV"):
+                # No threshold corresponds to predicting nothing. Add the
+                # endpoint only for integration, after any in-place sorting.
+                index = 0 if len(x) and x[0] < x[-1] else len(x)
+                x = numpy.insert(x, index, 0.0)
+                y = numpy.insert(y, index, 1.0)
             if method == "trapezoidal":
                 self.auc[c] = _trapezoidal_numeric_integral(x, y)
             elif method == "midpoint":
@@ -243,15 +250,18 @@ class PRCurve(Curve):
     """
     PRCurve class.
 
+    With automatic thresholds, area() includes the endpoint at recall 0 and
+    precision 1. Explicit thresholds integrate only the supplied range.
+
     >>> import numpy as np
     >>> crv = PRCurve(actual_vector = np.array([1, 1, 2, 2]), probs = np.array([[0.1, 0.9], [0.4, 0.6], [0.35, 0.65], [0.8, 0.2]]), classes=[2, 1])
     >>> crv.thresholds
     [0.1, 0.2, 0.35, 0.4, 0.6, 0.65, 0.8, 0.9]
     >>> auc_trp = crv.area()
     >>> auc_trp[1]
-    0.29166666666666663
+    0.7916666666666666
     >>> auc_trp[2]
-    0.29166666666666663
+    0.7916666666666666
     """
 
     def __init__(
@@ -279,6 +289,7 @@ class PRCurve(Curve):
             x_axis="TPR",
             y_axis="PPV")
         self.title = "PR Curve"
+        self._add_pr_endpoint = thresholds is None
         _curve_data_filter(self)
 
     def __repr__(self) -> str:

@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `log_loss_calc` function modified
 - `brier_score_calc` function modified
 - `binary_check` function modified
+- `print_matrix` and `print_normalized_matrix` methods sparse one-vs-all bug fixed
 ## [4.6] - 2026-03-09
 ### Added
 - `PCurve` class

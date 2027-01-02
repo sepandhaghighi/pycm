@@ -1433,6 +1433,67 @@ Actual
 5         0.0       0.0       1.0       0.0
 <BLANKLINE>
 <BLANKLINE>
+>>> cm = ConfusionMatrix(actual_vector=[0, 1, 2, 2, 1, 0], predict_vector=[0, 1, 2, 1, 1, 0])
+>>> cm.print_matrix(one_vs_all=True, class_name=0, sparse=True)
+Predict 0       ~
+Actual
+0       2       0
+<BLANKLINE>
+~       0       4
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_matrix(one_vs_all=True, class_name=1, sparse=True)
+Predict 1       ~
+Actual
+1       2       0
+<BLANKLINE>
+~       1       3
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_matrix(sparse=True)
+Predict 0       1       2
+Actual
+0       2       0       0
+<BLANKLINE>
+1       0       2       0
+<BLANKLINE>
+2       0       1       1
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_matrix(one_vs_all=True, class_name=1, sparse=True)
+Predict 1       ~
+Actual
+1       2       0
+<BLANKLINE>
+~       1       3
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_normalized_matrix(one_vs_all=True, class_name=1, sparse=True)
+Predict   1          ~
+Actual
+1         1.0        0.0
+<BLANKLINE>
+~         0.25       0.75
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_normalized_matrix(sparse=True)
+Predict   0         1         2
+Actual
+0         1.0       0.0       0.0
+<BLANKLINE>
+1         0.0       1.0       0.0
+<BLANKLINE>
+2         0.0       0.5       0.5
+<BLANKLINE>
+<BLANKLINE>
+>>> cm.print_normalized_matrix(one_vs_all=True, class_name=1, sparse=True)
+Predict   1          ~
+Actual
+1         1.0        0.0
+<BLANKLINE>
+~         0.25       0.75
+<BLANKLINE>
+<BLANKLINE>
 >>> y_actu = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 >>> y_pred = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 >>> cm = ConfusionMatrix(y_actu, y_pred)

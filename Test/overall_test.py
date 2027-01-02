@@ -1581,6 +1581,17 @@ False
 False
 >>> id(cm2) == id(cm3)
 False
+>>> original = ConfusionMatrix([0, 0, 0, 1], [0, 0, 1, 1])
+>>> swapped = original.copy()
+>>> swapped.relabel({0: 1, 1: 0})
+>>> assert isclose(original.weighted_average("TPR"), 0.75)
+>>> assert isclose(swapped.weighted_average("TPR"), 0.75)
+>>> renamed = copy.copy(original)
+>>> renamed.relabel({0: "cat", 1: "dog"})
+>>> original.class_stat["TPR"] == original.TPR
+True
+>>> renamed.TPR == {"cat": original.TPR[0], "dog": original.TPR[1]}
+True
 >>> cm1 = ConfusionMatrix([1, 2, 2, 1], [1, 2, 2, 2])
 >>> cm2 = ConfusionMatrix([2, 2, 2, 1], [2, 2, 2, 2])
 >>> cm_combined1 = cm1.combine(cm2)

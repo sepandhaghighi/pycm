@@ -686,12 +686,10 @@ class ConfusionMatrix():
         self.normalized_table = normalized_table_temp
         self.matrix = self.table
         self.normalized_matrix = self.normalized_table
-        for param in self.class_stat:
-            temp_dict = {}
-            for classname in self.classes:
-                temp_dict[mapping[classname]
-                          ] = self.class_stat[param][classname]
-            self.class_stat[param] = temp_dict
+        self.class_stat = {
+            param: {mapping[c]: values[c] for c in self.classes}
+            for param, values in self.class_stat.items()
+        }
         temp_label_map = {}
         for prime_label, new_label in self.label_map.items():
             temp_label_map[prime_label] = mapping[new_label]

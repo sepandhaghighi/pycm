@@ -133,9 +133,13 @@ class ConfusionMatrix():
             [classes, table] = one_vs_all_func(
                 classes, table, self.TP, self.TN, self.FP, self.FN, class_name)
         if sparse is True:
-            if self.sparse_matrix is None:
-                self.sparse_matrix = sparse_matrix_calc(classes, table)
-            print(sparse_table_print(self.sparse_matrix))
+            if one_vs_all:
+                sparse_matrix = sparse_matrix_calc(classes, table)
+            else:
+                if self.sparse_matrix is None:
+                    self.sparse_matrix = sparse_matrix_calc(classes, table)
+                sparse_matrix = self.sparse_matrix
+            print(sparse_table_print(sparse_matrix))
         else:
             print(table_print(classes, table))
         if len(classes) >= CLASS_NUMBER_THRESHOLD:
@@ -161,10 +165,14 @@ class ConfusionMatrix():
                 classes, table, self.TP, self.TN, self.FP, self.FN, class_name)
             normalized_table = normalized_table_calc(classes, table)
         if sparse is True:
-            if self.sparse_normalized_matrix is None:
-                self.sparse_normalized_matrix = sparse_matrix_calc(
-                    classes, normalized_table)
-            print(sparse_table_print(self.sparse_normalized_matrix))
+            if one_vs_all:
+                sparse_normalized_matrix = sparse_matrix_calc(classes, normalized_table)
+            else:
+                if self.sparse_normalized_matrix is None:
+                    self.sparse_normalized_matrix = sparse_matrix_calc(
+                        classes, normalized_table)
+                sparse_normalized_matrix = self.sparse_normalized_matrix
+            print(sparse_table_print(sparse_normalized_matrix))
         else:
             print(table_print(classes, normalized_table))
         if len(classes) >= CLASS_NUMBER_THRESHOLD:
